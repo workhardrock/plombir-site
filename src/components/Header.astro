@@ -1,8 +1,11 @@
 ---
+import { upcoming } from '../data/site';
 import Mark from './Mark.astro';
 import { useT, homeHref } from '../i18n';
 const t = useT(Astro.currentLocale);
 const lang = t.lang as 'ru' | 'en';
+const eventLink = upcoming[0].tickets;
+const ticketHref = lang === 'en' && eventLink.startsWith('/') ? '/en' + eventLink : eventLink;
 const links = ['#events', '#label', '#artists', '#production'].map((href, i) => ({ href, label: t.header.nav[i] }));
 const langs = [{ code: 'ru', label: 'RU' }, { code: 'en', label: 'EN' }] as const;
 ---
@@ -20,7 +23,7 @@ const langs = [{ code: 'ru', label: 'RU' }, { code: 'en', label: 'EN' }] as cons
         <a class="lang__opt" href={homeHref(l.code)} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a>
       ))}
     </nav>
-    <a class="btn btn--orange head__cta" href="#events">{t.header.tickets}</a>
+    <a class="btn btn--orange head__cta" href={ticketHref}>{t.header.tickets}</a>
     <button class="head__menu" aria-expanded="false" aria-controls="menu" data-open={t.header.menu} data-close={t.header.close}>{t.header.menu}</button>
   </div>
 </header>

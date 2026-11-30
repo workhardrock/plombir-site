@@ -28,7 +28,6 @@ const en: Dict = {
     buy: 'Get tickets',
   },
   upcoming: [
-    { title: 'LI|LU in Kazan', day: 'Saturday', venue: 'YUG22 restaurant', city: 'Kazan' },
     { title: 'PLOMBIR Phuket w/ LI|LU, Trip of Life', day: 'Thursday', venue: 'Banana Beach Club', city: 'Phuket' },
   ],
   intro: {

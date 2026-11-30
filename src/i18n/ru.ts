@@ -27,7 +27,6 @@ const ru = {
     buy: 'Купить билет',
   },
   upcoming: [
-    { title: 'LI|LU в Казани', day: 'Суббота', venue: 'Ресторан «ЮГ22»', city: 'Казань' },
     { title: 'PLOMBIR Phuket w/ LI|LU, Trip of Life', day: 'Четверг', venue: 'Banana Beach Club', city: 'Пхукет' },
   ],
   intro: {
