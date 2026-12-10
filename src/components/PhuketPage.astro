@@ -10,6 +10,7 @@ import Metrika from './Metrika.astro';
 import Mark from './Mark.astro';
 import Footer from './Footer.astro';
 import TicketPopup from './TicketPopup.astro';
+import { homeHref } from '../i18n';
 import { phuketText, type PhuketLang } from '../i18n/phuket';
 
 const ev = {
@@ -26,10 +27,10 @@ const voroh = { url: ev.tickets, widget: ev.widget, label: t.payVoroh, service: 
 const international = { url: ev.internationalTickets, widget: undefined, label: t.payInternational, service: 'CM.com · EUR' };
 const paymentOptions = lang === 'ru' ? [voroh, international] : [international, voroh];
 // Тайской главной нет, поэтому с тайской страницы ведём на английскую
-const home = lang === 'ru' ? '/' : '/en/';
-const path = lang === 'ru' ? '/phuket' : `/${lang}/phuket`;
+const home = homeHref(lang === 'ru' ? 'ru' : 'en');
+const path = lang === 'en' ? '/phuket' : `/${lang}/phuket`;
 const siteLocale = lang === 'ru' ? 'ru' : 'en';
-const langs = [{ code: 'ru', href: '/phuket' }, { code: 'en', href: '/en/phuket' }, { code: 'th', href: '/th/phuket' }] as const;
+const langs = [{ code: 'ru', href: '/ru/phuket' }, { code: 'en', href: '/phuket' }, { code: 'th', href: '/th/phuket' }] as const;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 ---
 <!doctype html>
@@ -41,8 +42,8 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     <meta name="description" content={t.description} />
     <meta name="theme-color" content="#121413" />
     <link rel="canonical" href={site + path} />
-    <link rel="alternate" hreflang="ru" href={site + '/phuket'} />
-    <link rel="alternate" hreflang="en" href={site + '/en/phuket'} />
+    <link rel="alternate" hreflang="ru" href={site + '/ru/phuket'} />
+    <link rel="alternate" hreflang="en" href={site + '/phuket'} />
     <link rel="alternate" hreflang="th" href={site + '/th/phuket'} />
     <link rel="alternate" hreflang="x-default" href={site + '/phuket'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

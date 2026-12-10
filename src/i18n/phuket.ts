@@ -1,4 +1,4 @@
-// Тексты страницы /phuket и /en/phuket
+// Тексты лендинга на английском, русском и тайском
 const ru = {
   lang: 'ru',
   title: 'LI|LU, TRIP OF LIFE и BULAT на Пхукете · 24 декабря · PLOMBIR',

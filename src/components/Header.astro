@@ -1,11 +1,11 @@
 ---
 import { upcoming } from '../data/site';
 import Mark from './Mark.astro';
-import { useT, homeHref } from '../i18n';
+import { eventHref, useT, homeHref } from '../i18n';
 const t = useT(Astro.currentLocale);
 const lang = t.lang as 'ru' | 'en';
 const eventLink = upcoming[0].tickets;
-const ticketHref = lang === 'en' && eventLink.startsWith('/') ? '/en' + eventLink : eventLink;
+const ticketHref = eventHref(eventLink, lang);
 const links = ['#events', '#label', '#artists', '#production'].map((href, i) => ({ href, label: t.header.nav[i] }));
 const langs = [{ code: 'ru', label: 'RU' }, { code: 'en', label: 'EN' }] as const;
 ---
