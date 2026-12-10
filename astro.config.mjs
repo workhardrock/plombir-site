@@ -4,7 +4,7 @@ export default defineConfig({
   site: 'https://plombir.events',
   trailingSlash: 'ignore',
   i18n: {
-    defaultLocale: 'ru',
+    defaultLocale: 'en',
     locales: ['ru', 'en'],
     routing: { prefixDefaultLocale: false },
   },

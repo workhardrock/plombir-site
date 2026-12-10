@@ -35,8 +35,8 @@ const canonical = site + homeHref(t.lang as 'ru' | 'en');
     <meta name="theme-color" content="#121413" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="ru" href={site + '/'} />
-    <link rel="alternate" hreflang="en" href={site + '/en/'} />
+    <link rel="alternate" hreflang="ru" href={site + homeHref('ru')} />
+    <link rel="alternate" hreflang="en" href={site + homeHref('en')} />
     <link rel="alternate" hreflang="x-default" href={site + '/'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
@@ -75,7 +75,7 @@ const canonical = site + homeHref(t.lang as 'ru' | 'en');
       // В той же вкладке остаются якоря, почта, телефон и переключатель языка.
       document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
         const h = a.getAttribute('href')!;
-        if (/^(#|mailto:|tel:)/.test(h) || h === '/' || h === '/en/') return;
+        if (/^(#|mailto:|tel:)/.test(h) || h === '/' || h === '/ru/') return;
         a.target = '_blank';
         a.rel = 'noopener';
       });
