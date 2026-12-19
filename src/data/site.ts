@@ -11,6 +11,8 @@ export const contacts = {
   company: 'PLOMBIR PROMO GROUP',
 };
 
+export const phuketEmail = 'plombirparty@gmail.com';
+
 export const music = {
   beatport: 'https://www.beatport.com/label/plombir-music/109879',
   spotify: 'https://open.spotify.com/album/1IBW3itjDsGsphtB9zVJnS',

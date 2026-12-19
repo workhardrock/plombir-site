@@ -2,9 +2,10 @@
 import Mark from './Mark.astro';
 import { contacts, music, legalHrefs, tilda } from '../data/site';
 import { useT } from '../i18n';
-const t = useT((Astro.props as { locale?: string }).locale ?? Astro.currentLocale);
-// На отдельных страницах (например, /phuket) якоря ведут на главную
-const { home = '' } = Astro.props as { home?: string; locale?: string };
+const { home = '', locale, contactEmail } = Astro.props as { home?: string; locale?: string; contactEmail?: string };
+const t = useT(locale ?? Astro.currentLocale);
+const email = contactEmail ?? contacts.email;
+const ticketsEmail = contactEmail ?? contacts.ticketsEmail;
 const letters = [
   ['P', 100, 'orange'], ['L', 72, 'cream'], ['O', 88, 'graphite'], ['M', 64, 'orange'],
   ['B', 94, 'cream'], ['I', 70, 'graphite'], ['R', 84, 'orange'],
@@ -44,9 +45,9 @@ const year = new Date().getFullYear();
       {legal.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
     </nav>
     <address class="foot__contacts">
-      <p><span>{t.footer.general}</span><a class="link" href={`mailto:${contacts.email}`}>{contacts.email}</a><a class="link" href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></p>
+      <p><span>{t.footer.general}</span><a class="link" href={`mailto:${email}`}>{email}</a><a class="link" href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></p>
       <p><span>{t.footer.partners}</span><a class="link" href={`tel:${contacts.partnersPhone.replace(/\s/g, '')}`}>{contacts.partnersPhone}</a></p>
-      <p><span set:html={t.footer.tickets} /><a class="link" href={`mailto:${contacts.ticketsEmail}`}>{contacts.ticketsEmail}</a></p>
+      <p><span set:html={t.footer.tickets} /><a class="link" href={`mailto:${ticketsEmail}`}>{ticketsEmail}</a></p>
     </address>
   </div>
 
