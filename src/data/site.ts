@@ -29,13 +29,14 @@ export const tilda = {
 export const legalHrefs = ['/offerta', '/policy', '/soglashenye', '/oplata_bank_kartoy', '/vozvrat', '/vozvratbileta'];
 
 // Ближайшие события. start — для обратного отсчёта, с часовым поясом площадки.
-export const upcoming: { start: string; date: string; poster: string; tickets: string; widget?: string }[] = [
+export const upcoming: { start?: string; date: string; poster: string; tickets: string; widget?: string }[] = [
   { start: '2026-12-24T19:00:00+07:00', date: '24.12', poster: '/img/ev-2412.webp', tickets: tilda.phuket },
+  { date: '31.12', poster: '/img/ev-nye-dub-pepper.webp', tickets: 'https://qtickets.ru/event/282162' },
 ];
 
 // Анонсы следующего сезона; tickets — ранний доступ, без него показываем «Билеты скоро»
 export const soon = [
-  { date: '22.05', tickets: 'https://voroh.ru/event/1044425/' },
+  { date: '21.05', tickets: 'https://voroh.ru/event/1044425/' },
   { date: '19.06', tickets: 'https://voroh.ru/event/1044423/' },
   { date: '24.07', tickets: 'https://voroh.ru/event/1044421/' },
   { date: '21.08' },
