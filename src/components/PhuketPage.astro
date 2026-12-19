@@ -10,6 +10,7 @@ import Metrika from './Metrika.astro';
 import Mark from './Mark.astro';
 import Footer from './Footer.astro';
 import TicketPopup from './TicketPopup.astro';
+import { phuketEmail } from '../data/site';
 import { homeHref } from '../i18n';
 import { phuketText, type PhuketLang } from '../i18n/phuket';
 
@@ -252,7 +253,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
       </section>
     </main>
 
-    <Footer home={home} locale={siteLocale} />
+    <Footer home={home} locale={siteLocale} contactEmail={phuketEmail} />
     <TicketPopup locale={siteLocale} />
 
     <!-- Кнопка покупки на телефоне, когда первый экран ушёл вверх -->
