@@ -36,7 +36,7 @@ export const upcoming: { start?: string; date: string; poster: string; tickets: 
 
 // Анонсы следующего сезона; tickets — ранний доступ, без него показываем «Билеты скоро»
 export const soon = [
-  { date: '22.05', tickets: 'https://voroh.ru/event/1044425/' },
+  { date: '21.05', tickets: 'https://voroh.ru/event/1044425/' },
   { date: '19.06', tickets: 'https://voroh.ru/event/1044423/' },
   { date: '24.07', tickets: 'https://voroh.ru/event/1044421/' },
   { date: '21.08' },
