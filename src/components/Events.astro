@@ -21,6 +21,12 @@ const later = soon.map((e, i) => ({ ...e, ...t.events.soonList[i] }));
             <p class="ev__date display">{e.date}</p>
             <h3 class="h3">{e.title}</h3>
             <p>{e.day} · {e.venue}, {e.city}</p>
+            {e.announcement && (
+              <details class="ev__announcement">
+                <summary>{e.announcement.label}</summary>
+                {e.announcement.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </details>
+            )}
             <a class="btn" href={e.tickets} data-widget={e.widget}>{t.events.buy}</a>
           </div>
         </li>
@@ -56,6 +62,8 @@ const later = soon.map((e, i) => ({ ...e, ...t.events.soonList[i] }));
   .ev:hover .ev__poster img { transform: scale(1.05); }
   .ev__body { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 2.4vw, 36px); }
   .ev__date { font-size: clamp(48px, 5.6vw, 96px); color: var(--orange); margin-bottom: auto; }
+  .ev__announcement summary { cursor: pointer; }
+  .ev__announcement p { margin-top: 10px; }
   .ev__body .btn { align-self: flex-start; margin-top: 12px; background: var(--orange); color: var(--black); }
 
   .events__past { margin-top: clamp(80px, 9vw, 140px); }
