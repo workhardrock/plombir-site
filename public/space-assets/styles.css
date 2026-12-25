@@ -2,7 +2,7 @@
 @media(max-width:940px){.hero-action{position:static;padding:16px 0 24px}.nav nav{gap:12px}}
 @media(max-width:640px){.shell{width:calc(100% - 36px)}.nav{flex-wrap:wrap;gap:12px;padding:12px 0}.nav nav{order:3;width:100%;justify-content:space-between;padding-block:3px}.hero-action{text-align:center}.editorial{grid-template-columns:1fr;gap:16px}.event-data div{padding:13px 7px}.event-data span{letter-spacing:0}.event-data strong{font-size:.92rem}footer{flex-wrap:wrap}}
 
-.plombir-mark{transform:rotate(180deg)}.brand .ft-logo,.ft-logo{display:block;width:88px;height:auto;mix-blend-mode:screen}.brand{gap:9px}
+header .plombir-mark{transform:rotate(180deg)}.brand .ft-logo,.ft-logo{display:block;width:88px;height:auto;mix-blend-mode:screen}.brand{gap:9px}
 @media(max-width:380px){.brand .ft-logo{width:66px}.brand{gap:6px}}
 
 #artist{padding-bottom:clamp(30px,5vw,64px)}
