@@ -28,7 +28,6 @@ const en: Dict = {
     buy: 'Get tickets',
   },
   upcoming: [
-    { title: 'PLOMBIR Phuket w/ LI|LU, Trip of Life, BULAT', day: 'Thursday', venue: 'Banana Beach Club', city: 'Phuket' },
     { title: 'New Year’s Eve with Dub Pepper', day: 'Thursday', venue: 'Soloma Yard', city: 'Kazan', announcement: {
       label: 'About the party',
       paragraphs: [
@@ -37,6 +36,7 @@ const en: Dict = {
         'We’ll dance until morning, with a courtyard for a breather and a chat. See you on New Year’s Eve!',
       ],
     } },
+    { title: 'Gravity Festival · Space Motion', day: 'Saturday', venue: 'Korston', city: 'Kazan' },
   ],
   intro: {
     title: 'Night<br />culture',
