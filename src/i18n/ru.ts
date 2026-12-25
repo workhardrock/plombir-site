@@ -27,7 +27,6 @@ const ru = {
     buy: 'Купить билет',
   },
   upcoming: [
-    { title: 'PLOMBIR Phuket w/ LI|LU, Trip of Life, BULAT', day: 'Четверг', venue: 'Banana Beach Club', city: 'Пхукет' },
     { title: 'New Year’s Eve с Dub Pepper', day: 'Четверг', venue: 'Солома Yard', city: 'Казань', announcement: {
       label: 'О вечеринке',
       paragraphs: [
@@ -36,6 +35,7 @@ const ru = {
         'Будем танцевать до утра, а когда захочется передохнуть — выйдем во дворик поболтать. До встречи в новогоднюю ночь!',
       ],
     } },
+    { title: 'Gravity Festival · Space Motion', day: 'Суббота', venue: 'Korston', city: 'Казань' },
   ],
   intro: {
     title: 'Ночная<br />культура',

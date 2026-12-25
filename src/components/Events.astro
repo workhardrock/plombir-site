@@ -14,12 +14,12 @@ const later = soon.map((e, i) => ({ ...e, ...t.events.soonList[i] }));
     <ul class:list={["events__next", { "events__next--single": next.length === 1 }]}>
       {next.map((e, i) => (
         <li class="ev" data-ink="light" data-r style={`--i:${i + 1}`}>
-          <a class="ev__poster" href={e.tickets} data-widget={e.widget}>
+          <a class="ev__poster" href={e.detailsHref ?? e.tickets} data-widget={e.widget}>
             <img src={e.poster} width="900" height="1200" alt={`${t.events.poster}: ${e.title}`} loading="lazy" />
           </a>
           <div class="ev__body">
             <p class="ev__date display">{e.date}</p>
-            <h3 class="h3">{e.title}</h3>
+            <h3 class="h3">{e.detailsHref ? <a href={e.detailsHref}>{e.title}</a> : e.title}</h3>
             <p>{e.day} · {e.venue}, {e.city}</p>
             {e.announcement && (
               <details class="ev__announcement">
