@@ -32,7 +32,7 @@ export const legalHrefs = ['/offerta', '/policy', '/soglashenye', '/oplata_bank_
 
 // Ближайшие события. start — для обратного отсчёта, с часовым поясом площадки.
 export const upcoming: { start?: string; date: string; poster: string; tickets: string; widget?: string; detailsHref?: string }[] = [
-  { date: '31.12', poster: '/img/ev-nye-dub-pepper.webp', tickets: 'https://qtickets.ru/event/282162' },
+  { date: '08.01', start: '2027-01-08T19:00:00+07:00', poster: '/img/akbal.webp', tickets: 'https://kazan.qtickets.events/286339-plombir-robbie-akbal-banana-beach-phuket', detailsHref: '/phuket' },
   { date: '10.04', poster: '/img/ev-gravity.webp', tickets: 'https://voroh.ru/event/1047160/', detailsHref: '/space' },
 ];
 

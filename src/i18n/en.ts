@@ -28,14 +28,7 @@ const en: Dict = {
     buy: 'Get tickets',
   },
   upcoming: [
-    { title: 'New Year’s Eve with Dub Pepper', day: 'Thursday', venue: 'Soloma Yard', city: 'Kazan', announcement: {
-      label: 'About the party',
-      paragraphs: [
-        'Kazan, let’s ring in 2027 together! We’re throwing a New Year’s Eve party at Soloma Yard for anyone who wants to start the year with great music and dancing. Once the clock strikes midnight, grab your friends and come join us.',
-        'Dub Pepper, a prominent artist on the Russian electronic music scene, will be behind the decks. His releases regularly make the charts, and his tracks have millions of streams on Yandex Music.',
-        'We’ll dance until morning, with a courtyard for a breather and a chat. See you on New Year’s Eve!',
-      ],
-    } },
+    { title: 'Robbie Akbal', day: 'Friday', venue: 'Banana Beach Club', city: 'Phuket' },
     { title: 'Gravity Festival · Space Motion', day: 'Saturday', venue: 'Korston', city: 'Kazan' },
   ],
   intro: {

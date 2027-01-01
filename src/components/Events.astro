@@ -2,7 +2,7 @@
 import { upcoming, soon } from '../data/site';
 import { eventHref, useT } from '../i18n';
 const t = useT(Astro.currentLocale);
-const next = upcoming.map((e, i) => ({ ...e, ...t.upcoming[i], tickets: eventHref(e.tickets, t.lang) }));
+const next = upcoming.map((e, i) => ({ ...e, ...t.upcoming[i], detailsHref: e.detailsHref === '/phuket' ? eventHref(e.detailsHref, t.lang) : e.detailsHref, tickets: eventHref(e.tickets, t.lang) }));
 const later = soon.map((e, i) => ({ ...e, ...t.events.soonList[i] }));
 ---
 <section class="events chapter on-cream reveal" data-ink="dark" data-circle="places" id="events" aria-labelledby="events-title">

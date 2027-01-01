@@ -1,5 +1,5 @@
 ---
-// Лендинг PLOMBIR × LI|LU на Пхукете. Раньше страница жила на Tilda; статическая страница перекрывает прокси из vercel.json.
+
 import '@fontsource/unbounded/700.css';
 import '@fontsource/unbounded/800.css';
 import '@fontsource/noto-sans-thai/400.css';
@@ -9,24 +9,30 @@ import '../styles/global.css';
 import Metrika from './Metrika.astro';
 import Mark from './Mark.astro';
 import Footer from './Footer.astro';
-import TicketPopup from './TicketPopup.astro';
+
 import { phuketEmail } from '../data/site';
 import { homeHref } from '../i18n';
 import { phuketText, type PhuketLang } from '../i18n/phuket';
 
 const ev = {
-  start: '2026-12-24T19:00:00+07:00',
-  tickets: 'https://voroh.ru/event/1043849/',
-  internationalTickets: 'https://sales.ticketing.cm.com/PlombirLILUandTOL',
-  widget: 'https://voroh.ru/widget/event/1043849/019d1a45-a297-8045-af63-9113dea2be71/',
+  start: '2027-01-08T19:00:00+07:00',
+
+
+
   map: 'https://yandex.kz/maps/-/CXb~64J3',
 };
 
 const { lang = 'ru' } = Astro.props as { lang?: PhuketLang };
 const t = phuketText[lang];
-const voroh = { url: ev.tickets, widget: ev.widget, label: t.payVoroh, service: 'Voroh · RUB' };
-const international = { url: ev.internationalTickets, widget: undefined, label: t.payInternational, service: 'CM.com · EUR' };
-const paymentOptions = lang === 'ru' ? [voroh, international] : [international, voroh];
+const pass = {
+ru:['Билеты','Танцы в кругу близких по духу людей, музыка под открытым небом и семь часов у Андаманского моря. Доступ на мероприятие для одного гостя с 19:00 до 02:00.','Для тех, кто хочет провести эту ночь с особым комфортом, оставаясь в самом центре событий. Доступ в бэкстейдж и VIP-зону.'],
+en:['Tickets','Dance with kindred spirits under the open sky for seven hours by the Andaman Sea. Admission for one guest from 19:00 to 02:00.','For a little extra comfort right in the heart of the party. Includes access to the backstage and VIP areas.'],
+th:['บัตรเข้างาน','เต้นรำกับคนที่ชอบดนตรีแบบเดียวกันตลอดเจ็ดชั่วโมงใต้ท้องฟ้าริมทะเลอันดามัน บัตรสำหรับหนึ่งท่าน ตั้งแต่ 19:00 ถึง 02:00 น.','สำหรับผู้ที่อยากสนุกกลางงานอย่างสะดวกสบายเป็นพิเศษ เข้าได้ทั้งบริเวณหลังเวทีและโซน VIP']
+}[lang];
+const paymentOptions = [{url:'https://kazan.qtickets.events/286339-plombir-robbie-akbal-banana-beach-phuket',label:t.buy,service:'QTickets ↗',widget:undefined}];
+
+
+
 // Тайской главной нет, поэтому с тайской страницы ведём на английскую
 const home = homeHref(lang === 'ru' ? 'ru' : 'en');
 const path = lang === 'en' ? '/phuket' : `/${lang}/phuket`;
@@ -55,10 +61,10 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     <meta property="og:title" content={t.ogTitle} />
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={site + path} />
-    <meta property="og:image" content={site + '/phuket-og.jpg'} />
+    <meta property="og:image" content={site + '/img/akbal.webp'} />
     <meta property="og:locale" content={{ ru: 'ru_RU', en: 'en_US', th: 'th_TH' }[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/img/phk-duo.webp" as="image" />
+    <link rel="preload" href="/img/akbal.webp" as="image" />
     <Metrika />
   </head>
   <body class="phk">
@@ -77,7 +83,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
         <nav class="lang" aria-label={t.langLabel}>
           {langs.map((l) => <a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.code.toUpperCase()}</a>)}
         </nav>
-        <a class="btn btn--orange bar__cta" href="#tickets">{t.buy}</a>
+        <a class="btn btn--orange bar__cta" href={paymentOptions[0].url} target="_blank" rel="noopener">{t.buy}</a>
       </div>
     </header>
 
@@ -85,14 +91,14 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
       <!-- Первый экран: кто, где, когда -->
       <section class="hero">
         <figure class="hero__pic">
-          <img src="/img/phk-duo.webp" width="1100" height="1461" alt={t.heroAlt} fetchpriority="high" />
+          <img src="/img/akbal.webp" width="1100" height="1461" alt={t.heroAlt} fetchpriority="high" />
         </figure>
         <div class="hero__text">
-          <p class="hero__pre">PLOMBIR presents</p>
-          <h1 class="hero__title display">LI|LU <span set:html={t.heroSub} /></h1>
+          <p class="hero__pre">PLOMBIR / PHUKET • 08.01.2027</p>
+          <h1 class="hero__title display">ROBBIE <span>AKBAL</span></h1>
           <p class="hero__lead" set:html={t.heroLead} />
           <dl class="hero__facts">
-            <div><dt>{t.when}</dt><dd class="display">24.12</dd><dd class="hero__sub" set:html={t.day} /></div>
+            <div><dt>{t.when}</dt><dd class="display">08.01</dd><dd class="hero__sub" set:html={t.day} /></div>
             <div><dt>{t.where}</dt><dd class="display">Banana Beach</dd><dd class="hero__sub">Banana Beach Club by&nbsp;Sollis 2.0</dd></div>
           </dl>
           <div class="hero__act">
@@ -114,7 +120,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
       <!-- Бегущая строка жанров -->
       <div class="tape" aria-hidden="true">
         <div class="tape__run">
-          {[0, 1].map(() => <span>LI|LU <i>✺</i> Trip of Life <i>✺</i> BULAT <i>✺</i> Deep <i>✺</i> Groove <i>✺</i> Electronic <i>✺</i> Phuket 24.12 <i>✺</i> PLOMBIR presents <i>✺</i> </span>)}
+          {[0, 1].map(() => <span>Robbie Akbal <i>✺</i> Banana Resident <i>✺</i> Disharino <i>✺</i> BULAT <i>✺</i> Deep <i>✺</i> Groove <i>✺</i> Electronic <i>✺</i> Phuket 08.01 <i>✺</i> PLOMBIR presents <i>✺</i> </span>)}
         </div>
       </div>
 
@@ -124,35 +130,35 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
           <div class="artist__text">
             <p class="eyebrow">{t.headliner}</p>
             <h2 class="display h2">
-              <a class="artist__name-link" href="https://www.instagram.com/li.lu.music/" target="_blank" rel="noopener noreferrer">
-                LI|LU <span aria-hidden="true">↗</span>
-              </a>
+
+                Robbie Akbal
+
             </h2>
-            <p class="artist__tags">Deep · Groove · Electronic</p>
+            <p class="artist__tags">Mexico · Akbal Music</p>
             <p class="artist__lead" set:html={t.artistLead} />
             <p set:html={t.artistText} />
-            <div class="artist__links">
-              <a class="btn btn--line" href="https://www.youtube.com/watch?v=GDKT0p1UrOc" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-            </div>
+
+
+
           </div>
-          <figure class="artist__pic artist__pic--a"><img src="/img/phk-dj1.webp" width="900" height="1260" alt={t.dj1Alt} loading="lazy" /></figure>
-          <figure class="artist__pic artist__pic--b"><img src="/img/phk-dj2.webp" width="853" height="1280" alt={t.dj2Alt} loading="lazy" /></figure>
+          <figure class="artist__pic artist__pic--a"><img src="/img/robbie.webp" width="900" height="1260" alt={t.dj1Alt} loading="lazy" /></figure>
+          <figure class="artist__pic artist__pic--b"><img src="/img/phk-crowd.webp" width="853" height="1280" alt={t.dj2Alt} loading="lazy" /></figure>
         </div>
         <div class="wrap tol">
-          <figure class="tol__pic"><img src="/img/phk-tol.webp" width="900" height="490" alt={t.tolAlt} loading="lazy" /></figure>
+          <figure class="tol__pic"><img src="/img/ar-disharino.webp" width="900" height="490" alt={t.tolAlt} loading="lazy" /></figure>
           <div class="tol__text">
             <p class="eyebrow">{t.tolEyebrow}</p>
             <h2 class="display h2">
-              <a class="artist__name-link" href="https://www.instagram.com/trip_of_life_music/" target="_blank" rel="noopener noreferrer">
-                Trip of&nbsp;Life <span aria-hidden="true">↗</span>
-              </a>
+
+                Disharino
+
             </h2>
             <p class="artist__tags">{t.tolCity}</p>
             <p class="artist__lead" set:html={t.tolLead} />
             <p set:html={t.tolText} />
-            <div class="artist__links">
-              <a class="btn btn--line" href="https://www.youtube.com/watch?v=7kspt2fA54s" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-            </div>
+
+
+
           </div>
         </div>
         <div class="wrap tol" id="bulat">
@@ -164,7 +170,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
                 BULAT <span aria-hidden="true">↗</span>
               </a>
             </h2>
-            <p class="artist__tags">LA / Chicago</p>
+            <p class="artist__tags">Chicago</p>
             <p class="artist__lead">{t.bulatLead}</p>
             <p>{t.bulatText}</p>
             <div class="artist__links">
@@ -214,7 +220,15 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
         </div>
       </section>
 
-      <!-- Вопросы -->
+      <section class="wrap chapter" aria-labelledby="passTitle">
+<h2 class="display h2" id="passTitle">{pass[0]}</h2>
+<div class="passes">
+{['Standard','VIP'].map((name,i)=><article>
+<h3 class="display">{name}</h3><p>{pass[i+1]}</p>
+<a class="btn btn--line" href={paymentOptions[0].url}>{t.buy} ↗</a>
+</article>)}
+</div></section>
+<!-- Вопросы -->
       <section class="faq chapter" id="faq">
         <div class="wrap faq__grid">
           <h2 class="display h2">{t.faqTitle}</h2>
@@ -235,7 +249,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
         <div class="wrap last__in">
           <p class="eyebrow">{t.limited}</p>
           <h2 class="display last__title" set:html={t.lastTitle} />
-          <p class="last__meta">24.12 · Banana Beach Club · <span style="white-space:nowrap">19:00</span></p>
+          <p class="last__meta">08.01 · Banana Beach Club · <span style="white-space:nowrap">19:00</span></p>
           <div class="payment-options" role="group" aria-label={t.buy}>
             {paymentOptions.map((option, index) => (
               <a class:list={['btn', 'payment-option', index === 0 ? 'btn--orange' : 'btn--line']} href={option.url} data-widget={option.widget}>
@@ -254,10 +268,10 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     </main>
 
     <Footer home={home} locale={siteLocale} contactEmail={phuketEmail} />
-    <TicketPopup locale={siteLocale} />
+
 
     <!-- Кнопка покупки на телефоне, когда первый экран ушёл вверх -->
-    <a class="dock btn btn--orange" href="#tickets" data-dock hidden>{t.dock}</a>
+    <a class="dock btn btn--orange" href={paymentOptions[0].url} target="_blank" rel="noopener" data-dock hidden>{t.dock}</a>
 
     <script>
       // Внешние ссылки — в новой вкладке
@@ -461,4 +475,15 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     .last__in .btn { width: 100%; }
     .dock:not([hidden]) { display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); min-height: 56px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
   }
-</style>
+
+.hero__title{font-size:min(8vw,140px);line-height:.95}
+.hero__title span{font-size:1em;margin:0}
+.hero__pic img{height:148%;object-position:center 43%;top:-14%;width:100%}
+.hero__pic {background:black}
+.step__time{font-size:clamp(15px,1.6vw,31px);white-space:nowrap}
+.step__title{font-size:clamp(17px,1.7vw,30px)}
+.artist .h2{font-size:clamp(26px,4vw,74px)}
+.tol__pic:not(.tol__pic--bulat) img{object-position:center 32%}
+@media(max-width:960px){.hero__title{font-size:min(17vw,105px)}.hero__pic{height:min(110vw,64svh);margin-top:60px}.hero__pic img{height:100%;top:0;object-position:center 33%}.hero__text{margin-top:-42px}.hero__pre{margin-bottom:10px}.hero__facts .display{font-size:clamp(22px,6vw,30px)}}
+.hero__pic{container-type:size}.hero__pic img{width:max(100cqw,128cqh);height:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-38%)}.hero__title{font-size:min(7.7vw,140px)}
+@media(max-width:960px){.hero__title{font-size:min(16vw,105px)}.hero__pic{height:min(80vw,58svh)}} .passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:32px}.passes article{display:flex;align-items:flex-start;flex-direction:column;border-top:2px solid var(--cream);padding:24px 0;gap:22px}.passes article+article{border-color:var(--orange)}.passes article+article h3{color:var(--orange)}.passes h3{font-size:clamp(25px,3vw,46px)}.passes p{max-width:44ch;flex:1}</style>

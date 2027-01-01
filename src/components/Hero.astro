@@ -4,6 +4,7 @@ import Mark from './Mark.astro';
 import { eventHref, useT } from '../i18n';
 const t = useT(Astro.currentLocale);
 const next = { ...upcoming[0], ...t.upcoming[0], tickets: eventHref(upcoming[0].tickets, t.lang) };
+const details = next.detailsHref ? eventHref(next.detailsHref, t.lang) : next.tickets;
 const units = ['d', 'h', 'm', 's'];
 ---
 <section class="hero" data-ink="on-orange" data-circle="places" aria-labelledby="hero-title">
@@ -29,11 +30,11 @@ const units = ['d', 'h', 'm', 's'];
   </div>
 
   <div class="hero__next" data-ink="light">
-    <a class="hero__poster" href={next.tickets} data-widget={next.widget} aria-label={`${t.hero.poster}: ${next.title}`}>
+    <a class="hero__poster" href={details} data-widget={next.widget} aria-label={`${t.hero.poster}: ${next.title}`}>
       <img src={next.poster} width="900" height="1200" alt={`${t.hero.poster}: ${next.title}`} />
     </a>
     <div class="hero__info">
-      <h2 class="h3">{next.title}</h2>
+      <h2 class="h3"><a href={details}>{next.title}</a></h2>
       <p class="small">{next.day}, {next.date} · {next.venue}, {next.city}</p>
     </div>
     {next.start && (
