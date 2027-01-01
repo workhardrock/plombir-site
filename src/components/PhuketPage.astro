@@ -147,12 +147,12 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
           </div>
           <div class="gallery" role="group" aria-label="Robbie Akbal">
             <div class="rail" tabindex="0">
-              {['akbal-live-0','akbal-live-1','robbie','akbal-live-2','phk-crowd'].map((name,i) =>
-                <img src={'/img/'+name+'.webp'} alt={['Robbie Akbal • DJ set','Robbie Akbal • Nido','Robbie Akbal','Robbie Akbal • Nido','PLOMBIR'][i]} loading="lazy" />)}
+              {['akbal-live-0','akbal-live-1','robbie','akbal-live-2'].map((name,i) =>
+                <img src={'/img/'+name+'.webp'} alt={['Robbie Akbal • DJ set','Robbie Akbal • Nido','Robbie Akbal','Robbie Akbal • Nido'][i]} loading="lazy" />)}
             </div>
             <div class="controls">
               <button type="button" aria-label={{ru:'Предыдущее фото',en:'Previous photo',th:'ภาพก่อนหน้า'}[lang]}>←</button>
-              <span aria-live="polite">1 / 5</span>
+              <span aria-live="polite">1 / 4</span>
               <button type="button" aria-label={{ru:'Следующее фото',en:'Next photo',th:'ภาพถัดไป'}[lang]}>→</button>
             </div>
           </div>
