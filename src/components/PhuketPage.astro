@@ -29,7 +29,7 @@ ru:['Билеты','Танцы в кругу близких по духу люд
 en:['Tickets','Dance with kindred spirits under the open sky for seven hours by the Andaman Sea. Admission for one guest from 19:00 to 02:00.','For a little extra comfort right in the heart of the party. Includes access to the backstage and VIP areas.'],
 th:['บัตรเข้างาน','เต้นรำกับคนที่ชอบดนตรีแบบเดียวกันตลอดเจ็ดชั่วโมงใต้ท้องฟ้าริมทะเลอันดามัน บัตรสำหรับหนึ่งท่าน ตั้งแต่ 19:00 ถึง 02:00 น.','สำหรับผู้ที่อยากสนุกกลางงานอย่างสะดวกสบายเป็นพิเศษ เข้าได้ทั้งบริเวณหลังเวทีและโซน VIP']
 }[lang];
-const paymentOptions = [{url:'https://kazan.qtickets.events/286339-plombir-robbie-akbal-banana-beach-phuket',label:t.buy,service:'QTickets ↗',widget:undefined}];
+const paymentOptions = [{url:'https://kazan.qtickets.events/286339-plombir-robbie-akbal-banana-beach-phuket',label:t.buy,service:t.payRussian,widget:undefined}];
 
 
 
@@ -88,7 +88,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
         <nav class="lang" aria-label={t.langLabel}>
           {langs.map((l) => <a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.code.toUpperCase()}</a>)}
         </nav>
-        <a class="btn btn--orange bar__cta" href={paymentOptions[0].url} target="_blank" rel="noopener">{t.buy}</a>
+        <a class="btn btn--orange bar__cta" href={paymentOptions[0].url} target="_blank" rel="noopener">{t.buy}<small>{t.payRussian}</small></a>
       </div>
     </header>
 
@@ -114,6 +114,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
                   <small>{option.service}</small>
                 </a>
               ))}
+            <div class="pending"><strong>{t.paymentSoon}</strong><small>{t.payInternational}</small></div>
             </div>
             <div class="count" data-countdown={ev.start} aria-label={t.countLabel}>
               <span><b data-u="d">--</b> {t.units[0]}</span><span><b data-u="h">--</b> {t.units[1]}</span><span><b data-u="m">--</b> {t.units[2]}</span>
@@ -238,7 +239,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 <div class="passes">
 {['Standard','VIP'].map((name,i)=><article>
 <h3 class="display">{name}</h3><p>{pass[i+1]}</p>
-<a class="btn btn--line" href={paymentOptions[0].url}>{t.buy} ↗</a>
+<div class="payment-options"><a class="btn btn--line payment-option" href={paymentOptions[0].url}><span>{t.buy} ↗</span><small>{t.payRussian}</small></a><div class="pending"><strong>{t.paymentSoon}</strong><small>{t.payInternational}</small></div></div>
 </article>)}
 </div></section>
 <!-- Вопросы -->
@@ -270,6 +271,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
                 <small>{option.service}</small>
               </a>
             ))}
+            <div class="pending"><strong>{t.paymentSoon}</strong><small>{t.payInternational}</small></div>
           </div>
         </div>
       </section>
@@ -284,7 +286,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 
 
     <!-- Кнопка покупки на телефоне, когда первый экран ушёл вверх -->
-    <a class="dock btn btn--orange" href={paymentOptions[0].url} target="_blank" rel="noopener" data-dock hidden>{t.dock}</a>
+    <a class="dock btn btn--orange" href={paymentOptions[0].url} target="_blank" rel="noopener" data-dock hidden>{t.buy}<small>{t.payRussian}</small></a>
 
     <script>
       const rail = document.querySelector<HTMLElement>('.rail')!
@@ -515,4 +517,14 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 .tol__pic:not(.tol__pic--bulat) img{height:auto;aspect-ratio:3 / 2;object-position:center 61%}
 @media(max-width:960px){.hero__title{font-size:min(17vw,105px)}.hero__pic{height:min(110vw,64svh);margin-top:60px}.hero__pic img{height:100%;top:0;object-position:center 33%}.hero__text{margin-top:-42px}.hero__pre{margin-bottom:10px}.hero__facts .display{font-size:clamp(22px,6vw,30px)}}
 .hero__pic{container-type:size}.hero__pic img{width:max(100cqw,128cqh);height:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-38%)}.hero__title{font-size:min(7.7vw,140px)}
-@media(max-width:960px){.hero__title{font-size:min(16vw,105px)}.hero__pic{height:min(80vw,58svh)}} .passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:32px}.passes article{display:flex;align-items:flex-start;flex-direction:column;border-top:2px solid var(--cream);padding:24px 0;gap:22px}.passes article+article{border-color:var(--orange)}.passes article+article h3{color:var(--orange)}.passes h3{font-size:clamp(25px,3vw,46px)}.passes p{max-width:44ch;flex:1}</style>
+@media(max-width:960px){.hero__title{font-size:min(16vw,105px)}.hero__pic{height:min(80vw,58svh)}} .passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:32px}.passes article{display:flex;align-items:flex-start;flex-direction:column;border-top:2px solid var(--cream);padding:24px 0;gap:22px}.passes article+article{border-color:var(--orange)}.passes article+article h3{color:var(--orange)}.passes h3{font-size:clamp(25px,3vw,46px)}.passes p{max-width:44ch;flex:1}
+.payment-options{width:100%;max-width:540px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pending,.payment-options .payment-option{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;text-align:center;line-height:1.25;white-space:normal;padding:12px 8px}
+.pending{background:#212222;border:1px solid #ffffff30;border-radius:16px;font-size:14px;color:var(--cream)}
+.pending strong{color:var(--orange)}
+.pending small,.payment-option small{font-size:12px}
+.bar__cta,.dock{flex-direction:column;line-height:1.15;gap:2px;padding-block:6px}
+.bar__cta small,.dock small{font-size:11px;font-weight:500}
+@media(max-width:550px){.bar__cta{padding-inline:9px;font-size:13px}.bar__cta small{font-size:10px}.payment-options{gap:6px}.payment-options .payment-option,.pending{font-size:13px}.payment-options small{font-size:11px}}
+@media(max-width:365px){.bar__cta small{white-space:normal;max-width:120px;text-align:center}}
+</style>
