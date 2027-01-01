@@ -141,7 +141,6 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
             </h2>
             <p class="artist__tags">Mexico · Akbal Music</p>
             <p class="artist__lead" set:html={t.artistLead} />
-            <p set:html={t.artistText} />
 
 
 
@@ -186,7 +185,6 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
             </h2>
             <p class="artist__tags">Chicago</p>
             <p class="artist__lead">{t.bulatLead}</p>
-            <p>{t.bulatText}</p>
             <div class="artist__links">
               <a class="btn btn--line" href="https://www.youtube.com/watch?v=wwGcpSj0OrU">{t.bulatListen}</a>
               <a class="btn btn--line" href="https://www.youtube.com/@bulatnotfound" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
