@@ -126,7 +126,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
       <!-- Бегущая строка жанров -->
       <div class="tape" aria-hidden="true">
         <div class="tape__run">
-          {[0, 1].map(() => <span>Robbie Akbal <i>✺</i> GoDDar <i>✺</i> Disharino <i>✺</i> BULAT <i>✺</i> Deep <i>✺</i> Groove <i>✺</i> Electronic <i>✺</i> Phuket 08.01 <i>✺</i> PLOMBIR presents <i>✺</i> </span>)}
+          {[0, 1].map(() => <span>Robbie Akbal <i>✺</i> BULAT <i>✺</i> Disharino <i>✺</i> GoDDar <i>✺</i> Deep <i>✺</i> Groove <i>✺</i> Electronic <i>✺</i> Phuket 08.01 <i>✺</i> PLOMBIR presents <i>✺</i> </span>)}
         </div>
       </div>
 
@@ -159,15 +159,24 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
             </div>
           </div>
         </div>
-        <div class="wrap tol" id="goddar">
-          <figure class="tol__pic"><img style="object-position:50% 10%" src="/img/phk-goddar.webp" width="852" height="852" alt="GoDDar" loading="lazy" /></figure>
+        <div class="wrap tol" id="bulat">
+          <figure class="tol__pic tol__pic--bulat"><img src="/img/phk-bulat-amber.webp" width="1200" height="800" alt={t.bulatAlt} loading="lazy" /></figure>
           <div class="tol__text">
-            <p class="eyebrow">{t.program[0].time}</p>
-            <h2 class="display h2" style="text-transform:none">GoDDar</h2>
-            <p class="artist__tags">Organic House · Afro House</p>
-            <p class="artist__lead">{t.goddarLead}</p>
+            <p class="eyebrow">{t.bulatEyebrow}</p>
+            <h2 class="display h2">
+              <a class="artist__name-link" href="https://www.instagram.com/bulat_ofc/" target="_blank" rel="noopener noreferrer">
+                BULAT <span aria-hidden="true">↗</span>
+              </a>
+            </h2>
+            <p class="artist__tags">Chicago</p>
+            <p class="artist__lead">{t.bulatLead}</p>
+            <div class="artist__links">
+              <a class="btn btn--line" href="https://www.youtube.com/watch?v=wwGcpSj0OrU">{t.bulatListen}</a>
+              <a class="btn btn--line" href="https://www.youtube.com/@bulatnotfound" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            </div>
           </div>
         </div>
+
         <div class="wrap tol">
           <figure class="tol__pic"><img src="/img/ar-disharino.webp" width="900" height="490" alt={t.tolAlt} loading="lazy" /></figure>
           <div class="tol__text">
@@ -185,21 +194,14 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 
           </div>
         </div>
-        <div class="wrap tol" id="bulat">
-          <figure class="tol__pic tol__pic--bulat"><img src="/img/phk-bulat-amber.webp" width="1200" height="800" alt={t.bulatAlt} loading="lazy" /></figure>
+
+        <div class="wrap tol" id="goddar">
+          <figure class="tol__pic"><img style="object-position:50% 10%" src="/img/phk-goddar.webp" width="852" height="852" alt="GoDDar" loading="lazy" /></figure>
           <div class="tol__text">
-            <p class="eyebrow">{t.bulatEyebrow}</p>
-            <h2 class="display h2">
-              <a class="artist__name-link" href="https://www.instagram.com/bulat_ofc/" target="_blank" rel="noopener noreferrer">
-                BULAT <span aria-hidden="true">↗</span>
-              </a>
-            </h2>
-            <p class="artist__tags">Chicago</p>
-            <p class="artist__lead">{t.bulatLead}</p>
-            <div class="artist__links">
-              <a class="btn btn--line" href="https://www.youtube.com/watch?v=wwGcpSj0OrU">{t.bulatListen}</a>
-              <a class="btn btn--line" href="https://www.youtube.com/@bulatnotfound" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-            </div>
+            <p class="eyebrow">{t.program[0].time}</p>
+            <h2 class="display h2" style="text-transform:none">GoDDar</h2>
+            <p class="artist__tags">Organic House · Afro House</p>
+            <p class="artist__lead">{t.goddarLead}</p>
           </div>
         </div>
       </section>
