@@ -34,7 +34,8 @@ const ru = {
   bulatListen: 'Слушать «Karama» ↗',
   programTitle: 'Программа вечера',
   programNote: "08.01.2027 · Phuket (UTC+7)",
-  program: [{"time":"19:00–21:00","title":"Banana Resident","text":"","main":false},{"time":"21:00–22:30","title":"DISHARINO","text":"Резидент PLOMBIR","main":false},{"time":"22:30–00:30","title":"Robbie Akbal","text":"Akbal Music · Mexico","main":true},{"time":"00:30–02:00","title":"Bulat","text":"Chicago","main":false}],
+  goddarLead: "Вечер откроет GoDDar — диджей и продюсер с Пхукета, резидент Banana Beach. Первые два часа у моря пройдут под organic house и afro house.",
+  program: [{"time":"19:00–21:00","title":"GoDDar","text":"Резидент Banana Beach","main":false},{"time":"21:00–22:30","title":"DISHARINO","text":"Резидент PLOMBIR","main":false},{"time":"22:30–00:30","title":"Robbie Akbal","text":"Akbal Music · Mexico","main":true},{"time":"00:30–02:00","title":"Bulat","text":"Chicago","main":false}],
 
 
 
@@ -48,7 +49,7 @@ const ru = {
   map: 'Открыть на&nbsp;карте ↗',
   faqTitle: 'Вопросы',
   faq: [
-    {"q":"Кто и когда играет?","a":"19:00–21:00 Banana Resident · 21:00–22:30 DISHARINO · 22:30–00:30 Robbie Akbal · 00:30–02:00 Bulat"},
+    {"q":"Кто и когда играет?","a":"19:00–21:00 GoDDar · 21:00–22:30 DISHARINO · 22:30–00:30 Robbie Akbal · 00:30–02:00 Bulat"},
     { q: 'Как забронировать стол?', a: `Через организаторов: напишите на&nbsp;<a class="link" href="mailto:${phuketEmail}">${phuketEmail}</a> или в&nbsp;<a class="link" href="https://t.me/PLMBR">Telegram</a>.` },
     { q: 'Какой возрастной ценз?', a: '18+.' },
     { q: 'Как добраться?', a: 'Клуб стоит на&nbsp;пляже Banana Beach, на&nbsp;северо-западном побережье Пхукета, рядом с&nbsp;Лаяном и&nbsp;Банг Тао. Удобнее всего на&nbsp;такси или арендованном транспорте. У&nbsp;клуба есть парковка, от&nbsp;неё минута пешком до&nbsp;пляжа. В&nbsp;навигаторе ищите «Banana Beach Club by&nbsp;Sollis&nbsp;2.0».' },
@@ -96,7 +97,8 @@ const en: Dict = {
   bulatListen: 'Listen to “Karama” ↗',
   programTitle: 'Night programme',
   programNote: "08.01.2027 · Phuket (UTC+7)",
-  program: [{"time":"19:00–21:00","title":"Banana Resident","text":"","main":false},{"time":"21:00–22:30","title":"DISHARINO","text":"PLOMBIR resident","main":false},{"time":"22:30–00:30","title":"Robbie Akbal","text":"Akbal Music · Mexico","main":true},{"time":"00:30–02:00","title":"Bulat","text":"Chicago","main":false}],
+  goddarLead: "Phuket-based DJ, producer and Banana Beach resident GoDDar opens the night with two hours of organic house and afro house by the sea.",
+  program: [{"time":"19:00–21:00","title":"GoDDar","text":"Banana Beach resident","main":false},{"time":"21:00–22:30","title":"DISHARINO","text":"PLOMBIR resident","main":false},{"time":"22:30–00:30","title":"Robbie Akbal","text":"Akbal Music · Mexico","main":true},{"time":"00:30–02:00","title":"Bulat","text":"Chicago","main":false}],
 
 
 
@@ -110,7 +112,7 @@ const en: Dict = {
   map: 'Open in&nbsp;maps ↗',
   faqTitle: 'FAQ',
   faq: [
-    {"q":"Who plays when?","a":"19:00–21:00 Banana Resident · 21:00–22:30 DISHARINO · 22:30–00:30 Robbie Akbal · 00:30–02:00 Bulat"},
+    {"q":"Who plays when?","a":"19:00–21:00 GoDDar · 21:00–22:30 DISHARINO · 22:30–00:30 Robbie Akbal · 00:30–02:00 Bulat"},
     { q: 'How do&nbsp;I&nbsp;book a&nbsp;table?', a: `Through the organisers: email <a class="link" href="mailto:${phuketEmail}">${phuketEmail}</a> or&nbsp;message us&nbsp;on&nbsp;<a class="link" href="https://t.me/PLMBR">Telegram</a>.` },
     { q: 'Is&nbsp;there an&nbsp;age limit?', a: '18+.' },
     { q: 'How do&nbsp;I&nbsp;get there?', a: 'The club is&nbsp;on&nbsp;Banana Beach, on&nbsp;the north-west coast of&nbsp;Phuket, near Layan and Bang Tao. A&nbsp;taxi or&nbsp;rented transport is&nbsp;easiest. There is&nbsp;parking at&nbsp;the club, a&nbsp;minute’s walk from the beach. Search for “Banana Beach Club by&nbsp;Sollis&nbsp;2.0” in&nbsp;your navigation app.' },
@@ -156,7 +158,8 @@ const th: Dict = {
   bulatListen: 'ฟัง “Karama” ↗',
   programTitle: 'โปรแกรมงาน',
   programNote: "08.01.2027 · Phuket (UTC+7)",
-  program: [{"time":"19:00–21:00","title":"Banana Resident","text":"","main":false},{"time":"21:00–22:30","title":"DISHARINO","text":"ดีเจประจำ PLOMBIR","main":false},{"time":"22:30–00:30","title":"Robbie Akbal","text":"Akbal Music · Mexico","main":true},{"time":"00:30–02:00","title":"Bulat","text":"Chicago","main":false}],
+  goddarLead: "GoDDar ดีเจและโปรดิวเซอร์จากภูเก็ตและดีเจประจำ Banana Beach เปิดค่ำคืนริมทะเลด้วย Organic House และ Afro House สองชั่วโมงเต็ม",
+  program: [{"time":"19:00–21:00","title":"GoDDar","text":"ดีเจประจำ Banana Beach","main":false},{"time":"21:00–22:30","title":"DISHARINO","text":"ดีเจประจำ PLOMBIR","main":false},{"time":"22:30–00:30","title":"Robbie Akbal","text":"Akbal Music · Mexico","main":true},{"time":"00:30–02:00","title":"Bulat","text":"Chicago","main":false}],
 
 
 
@@ -170,7 +173,7 @@ const th: Dict = {
   map: 'เปิดในแผนที่ ↗',
   faqTitle: 'คำถาม',
   faq: [
-    {"q":"ใครเล่นกี่โมง?","a":"19:00–21:00 Banana Resident · 21:00–22:30 DISHARINO · 22:30–00:30 Robbie Akbal · 00:30–02:00 Bulat"},
+    {"q":"ใครเล่นกี่โมง?","a":"19:00–21:00 GoDDar · 21:00–22:30 DISHARINO · 22:30–00:30 Robbie Akbal · 00:30–02:00 Bulat"},
     { q: 'จองโต๊ะได้อย่างไร?', a: `ติดต่อผู้จัดงานทางอีเมล <a class="link" href="mailto:${phuketEmail}">${phuketEmail}</a> หรือ <a class="link" href="https://t.me/PLMBR">Telegram</a>` },
     { q: 'มีการจำกัดอายุหรือไม่?', a: '18+ เท่านั้น' },
     { q: 'เดินทางอย่างไร?', a: 'คลับตั้งอยู่บนหาด Banana Beach ชายฝั่งตะวันตกเฉียงเหนือของภูเก็ต ใกล้ลายันและบางเทา สะดวกที่สุดคือแท็กซี่หรือรถเช่า คลับมีที่จอดรถ เดินถึงชายหาดเพียงหนึ่งนาที ค้นหา “Banana Beach Club by Sollis 2.0” ในแอปนำทาง' },

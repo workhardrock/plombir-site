@@ -126,7 +126,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
       <!-- Бегущая строка жанров -->
       <div class="tape" aria-hidden="true">
         <div class="tape__run">
-          {[0, 1].map(() => <span>Robbie Akbal <i>✺</i> Banana Resident <i>✺</i> Disharino <i>✺</i> BULAT <i>✺</i> Deep <i>✺</i> Groove <i>✺</i> Electronic <i>✺</i> Phuket 08.01 <i>✺</i> PLOMBIR presents <i>✺</i> </span>)}
+          {[0, 1].map(() => <span>Robbie Akbal <i>✺</i> GoDDar <i>✺</i> Disharino <i>✺</i> BULAT <i>✺</i> Deep <i>✺</i> Groove <i>✺</i> Electronic <i>✺</i> Phuket 08.01 <i>✺</i> PLOMBIR presents <i>✺</i> </span>)}
         </div>
       </div>
 
@@ -157,6 +157,15 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
               <span aria-live="polite">1 / 4</span>
               <button type="button" aria-label={{ru:'Следующее фото',en:'Next photo',th:'ภาพถัดไป'}[lang]}>→</button>
             </div>
+          </div>
+        </div>
+        <div class="wrap tol" id="goddar">
+          <figure class="tol__pic"><img style="object-position:50% 10%" src="/img/phk-goddar.webp" width="852" height="852" alt="GoDDar" loading="lazy" /></figure>
+          <div class="tol__text">
+            <p class="eyebrow">{t.program[0].time}</p>
+            <h2 class="display h2" style="text-transform:none">GoDDar</h2>
+            <p class="artist__tags">Organic House · Afro House</p>
+            <p class="artist__lead">{t.goddarLead}</p>
           </div>
         </div>
         <div class="wrap tol">
